@@ -43,4 +43,9 @@
 - **Tool**: Gemini
 - **Scope**: Assisting with cluster stability evaluation using Adjusted Rand Index (ARI) across random seeds and 80% subsamples, and aggregating review-level aspect ratios merged with structured product metadata.
 - **Validation**: Executed locally in VS Code (`11_phase2_stability_and_features.ipynb`); verified high ARI stability (~0.97) and leak-free feature matrix generation (`14,792 x 30`).
+
+## Phase 3 (Task 3.1): Leakage-Safe Evaluation Infrastructure & Baseline Reproduction
+- **Tool**: Gemini
+- **Scope**: Assisting with modularizing the centralized evaluation suite (`src/evaluate.py`) covering 9 regression and negative-review classification metrics, plus reproducing Phase 1 baselines (B0–B5) on validation (2021) with seen vs. cold-start breakdown.
+- **Validation**: Executed locally in `notebooks/12_phase3_baselines_and_eval.ipynb`; verified exact reproduction of reference `B5 macro-MAE = 0.724` without loading test data.
 </div>
