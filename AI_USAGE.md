@@ -53,3 +53,9 @@
 - **Scope**: Implementing `MultimodalFeaturePipeline` (`src/features.py`) with strict train-only `fit` for smoothed priors, imputation, scaling, one-hot encoding, TF-IDF, TruncatedSVD, and Phase 2 aspect intensities; evaluating Structured-only vs. Text-only baselines on Validation (2021) in `notebooks/13_phase3_unimodal_baselines.ipynb`.
 - **Validation**: Verified zero-leakage transformations and compared unimodal regression/classification metrics against `B5` (`macro-MAE = 0.7240`), including seen vs. cold-start breakdowns.
 </div>
+
+## Phase 3 (Task 3.3): Three Model Families & Multimodal Fusion
+- **Tool**: Gemini
+- **Scope**: Implementing modular model builders (src/models.py) across three distinct families (Regularized Linear Ridge/ElasticNet, Histogram Gradient Boosted Trees, and Multi-Layer Perceptron Neural Network) plus TemporalLateFusionStacker combining text, Phase 2 aspects, and structured metadata in 
+otebooks/14_phase3_model_families_and_fusion.ipynb.
+- **Validation**: Executed locally on Validation (2021); demonstrated that decision-level Late Fusion (M5_late_fusion_stacking, MAE = 0.5318, macro-MAE = 0.7345) substantially outperforms naive feature-level Early Fusion (M1, macro-MAE = 0.7859) and dense compressed models (M3, M4).

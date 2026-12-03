@@ -256,3 +256,48 @@ class MultimodalFeaturePipeline:
         X_text = self.transform_text_dense(df)
         X_struct = self.transform_structured(df)
         return np.hstack([X_text, X_struct])
+
+
+def load_or_build_train_val_bundle(root_dir, cfg, include_price: bool = True, svd_components: int = 32):
+    """Cache prepared train/val dataframes and fitted pipeline locally (git-ignored) for fast runs."""
+    import joblib
+    from pathlib import Path
+    from splits import assign_split
+
+    root = Path(root_dir)
+    proc_dir = root / cfg["data"]["processed_dir"]
+    interim_dir = root / "data" / "interim"
+    models_dir = root / "models" / "phase3"
+    interim_dir.mkdir(parents=True, exist_ok=True)
+    models_dir.mkdir(parents=True, exist_ok=True)
+
+    tag = "with_price" if include_price else "no_price"
+    base_cache = interim_dir / f"phase3_base_tv_{tag}.parquet"
+    pipe_cache = models_dir / f"pipeline_{tag}_svd{svd_components}.joblib"
+
+    if base_cache.exists():
+        df_all = pd.read_parquet(base_cache)
+    else:
+        reviews = pd.read_parquet(proc_dir / "reviews_rc.parquet").drop_duplicates().reset_index(drop=True)
+        meta = pd.read_parquet(proc_dir / "meta_rc.parquet")
+        reviews["date"] = pd.to_datetime(reviews["timestamp"], unit="ms")
+        reviews["split"] = assign_split(reviews["date"], cfg)
+        reviews = reviews[reviews["split"].isin(["train", "validation"])].reset_index(drop=True)
+        df_all = prepare_base_dataframe(reviews, meta, include_price=include_price)
+        df_all.to_parquet(base_cache, index=False)
+
+    train_df = df_all[df_all["split"] == "train"].reset_index(drop=True)
+    val_df = df_all[df_all["split"] == "validation"].reset_index(drop=True)
+
+    if pipe_cache.exists():
+        pipe = joblib.load(pipe_cache)
+    else:
+        pipe = MultimodalFeaturePipeline(
+            include_price=include_price,
+            svd_components=svd_components,
+            random_state=cfg["seed"],
+        )
+        pipe.fit(train_df)
+        joblib.dump(pipe, pipe_cache)
+
+    return train_df, val_df, pipe
