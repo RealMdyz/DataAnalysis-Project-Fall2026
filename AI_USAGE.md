@@ -65,3 +65,9 @@ otebooks/14_phase3_model_families_and_fusion.ipynb.
 - **Scope**: Implementing inverse-frequency star-rating sample weights (compute_star_sample_weights) and direct macro-MAE temporal meta-optimization (MacroMaeLateFusionStacker) in src/models.py; executing validation-only tuning (lpha=0.5, gamma=0.65), price-leakage ablation (With vs. Without Price), cold-start evaluation, and subgroup stability checks in 
 otebooks/15_phase3_tuning_and_ablations.ipynb; locking hyperparameters in configs/config.yaml.
 - **Validation**: Tuned models reduced validation macro-MAE from  .7240 (B5) to  .6825 (Tuned Text+Aspects) and  .6836 (Tuned Multimodal WITH price; MAE = 0.6335, F1_neg = 0.7804, PR_AUC_neg = 0.8719). Removing price features changed macro-MAE by only +0.0013 ( .6849), confirming absence of price-missingness leakage.
+
+## Phase 3 (Task 3.5): Uncertainty Quantification (Bootstrap) & Error Analysis
+- **Tool**: Gemini
+- **Scope**: Implementing 1,000-iteration paired bootstrap confidence intervals (95% CI) across B5, tuned unimodal text, and tuned multimodal models, plus a 4-category failure taxonomy on large errors (|error| >= 2.0 stars) in 
+otebooks/16_phase3_uncertainty_and_error_analysis.ipynb.
+- **Validation**: Confirmed statistically significant improvement over B5 (delta macro-MAE = -0.0403, 95% CI [-0.0429, -0.0374]; delta F1_neg = +0.0409, 95% CI [+0.0376, +0.0440]) and categorized the 3.20% large-error cases into mid-star calibration (57.7%), mixed-sentiment contrast (26.4%), ultra-short reviews (9.9%), and user rating-text mismatch noise (6.0%).

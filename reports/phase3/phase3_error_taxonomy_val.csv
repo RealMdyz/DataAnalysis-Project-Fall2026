@@ -1,0 +1,5 @@
+error_category,count,share_of_large_errors,mean_abs_error,mean_signed_error
+4_Intensity_and_MidStar_Calibration,2632,57.72,2.3836,-0.2713
+3_Mixed_Sentiment_Contrast,1203,26.38,2.3584,-0.6365
+1_Ultra_Short_Ambiguous (<=4 words),451,9.89,2.5943,0.3917
+2_Rating_Text_Mismatch_or_Sarcasm,274,6.01,2.9471,-1.4959
