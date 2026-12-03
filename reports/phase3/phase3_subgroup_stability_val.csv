@@ -1,0 +1,7 @@
+subgroup,n_val_reviews,Tuned_Text_macroMAE,Tuned_Multimodal_macroMAE,delta_macroMAE,Tuned_Multimodal_F1_neg
+Remote & App Controlled Vehicles,53707,0.652,0.6443,-0.0077,0.8168
+Remote & App Controlled Vehicle Parts,38241,0.7221,0.7354,0.0133,0.7177
+Quadcopters & Multirotors,32582,0.6786,0.6749,-0.0037,0.7978
+Power Plant & Driveline Systems,5128,0.7035,0.7239,0.0204,0.7231
+Vehicle Bodies & Scale Accessories,4633,0.724,0.7465,0.0225,0.6889
+Robots,3939,0.657,0.6405,-0.0166,0.8418

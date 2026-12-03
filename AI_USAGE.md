@@ -59,3 +59,9 @@
 - **Scope**: Implementing modular model builders (src/models.py) across three distinct families (Regularized Linear Ridge/ElasticNet, Histogram Gradient Boosted Trees, and Multi-Layer Perceptron Neural Network) plus TemporalLateFusionStacker combining text, Phase 2 aspects, and structured metadata in 
 otebooks/14_phase3_model_families_and_fusion.ipynb.
 - **Validation**: Executed locally on Validation (2021); demonstrated that decision-level Late Fusion (M5_late_fusion_stacking, MAE = 0.5318, macro-MAE = 0.7345) substantially outperforms naive feature-level Early Fusion (M1, macro-MAE = 0.7859) and dense compressed models (M3, M4).
+
+## Phase 3 (Task 3.4): Hyperparameter Tuning, Price Leakage Ablation & Subgroup Stability
+- **Tool**: Gemini
+- **Scope**: Implementing inverse-frequency star-rating sample weights (compute_star_sample_weights) and direct macro-MAE temporal meta-optimization (MacroMaeLateFusionStacker) in src/models.py; executing validation-only tuning (lpha=0.5, gamma=0.65), price-leakage ablation (With vs. Without Price), cold-start evaluation, and subgroup stability checks in 
+otebooks/15_phase3_tuning_and_ablations.ipynb; locking hyperparameters in configs/config.yaml.
+- **Validation**: Tuned models reduced validation macro-MAE from  .7240 (B5) to  .6825 (Tuned Text+Aspects) and  .6836 (Tuned Multimodal WITH price; MAE = 0.6335, F1_neg = 0.7804, PR_AUC_neg = 0.8719). Removing price features changed macro-MAE by only +0.0013 ( .6849), confirming absence of price-missingness leakage.

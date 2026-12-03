@@ -49,3 +49,26 @@ evaluation:
   negative_max_star: 2          # 1-2 stars = negative review
   negative_threshold: 2.5       # prediction < 2.5 -> "negative"
   main_baseline: tfidf_ridge    # B5; phase 3 must beat validation macro-MAE 0.724
+
+phase3_modeling:
+  # Locked after validation tuning (Task 3.4), before touching locked Test set (2022-2023)
+  svd_components: 32
+  tfidf_max_features: 200000
+  tfidf_min_df: 5
+  meta_holdout_start: "2020-01-01"
+  search_space:
+    ridge_alpha: [0.5, 1.0, 2.5, 5.0]
+    star_weight_gamma: [0.0, 0.20, 0.35, 0.50, 0.65]
+  best_hyperparameters:
+    ridge_alpha: 0.5
+    multimodal_ridge_alpha: 1.0
+    star_weight_gamma: 0.65
+    hgb_max_iter: 200
+    hgb_learning_rate: 0.08
+    hgb_max_leaf_nodes: 31
+    hgb_min_samples_leaf: 50
+  final_candidate_models:
+    - B5_tfidf_ridge_ref
+    - U4_tuned_text_aspects_only
+    - M_final_tuned_multimodal_WITH_price
+    - M_ablation_multimodal_WITHOUT_price

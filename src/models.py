@@ -114,3 +114,51 @@ class TemporalLateFusionStacker:
     def predict(self, expert_preds_list: list[np.ndarray]) -> np.ndarray:
         Z = np.column_stack([np.clip(p, 1.0, 5.0) for p in expert_preds_list])
         return self.meta_model_.predict(Z)
+
+
+def compute_star_sample_weights(y: np.ndarray, gamma: float = 0.4) -> np.ndarray:
+    """Compute normalized inverse-frequency sample weights per star rating (1..5)."""
+    y_int = np.asarray(y, dtype=int)
+    if gamma <= 0.0:
+        return np.ones(len(y_int), dtype=float)
+    counts = np.bincount(y_int, minlength=6)[1:6].astype(float)
+    inv_freq = (counts.sum() / (5.0 * np.maximum(counts, 1.0))) ** gamma
+    weights = inv_freq[y_int - 1]
+    return weights / np.mean(weights)
+
+
+@dataclass
+class MacroMaeLateFusionStacker:
+    """Leakage-safe temporal meta-learner optimizing macro-MAE directly on 2020 holdout."""
+
+    seed: int = 42
+    weights_: np.ndarray | None = None
+    bias_: float = 0.0
+
+    def fit_from_holdout_predictions(
+        self,
+        expert_preds_holdout: list[np.ndarray],
+        y_holdout: np.ndarray,
+    ) -> "MacroMaeLateFusionStacker":
+        from scipy.optimize import minimize
+        from evaluate import compute_macro_mae
+
+        Z = np.column_stack([np.clip(p, 1.0, 5.0) for p in expert_preds_holdout])
+        k = Z.shape[1]
+
+        def loss_fn(params: np.ndarray) -> float:
+            w = params[:k]
+            b = params[k]
+            pred = np.clip(Z @ w + b, 1.0, 5.0)
+            return compute_macro_mae(y_holdout, pred)
+
+        init_params = np.append(np.full(k, 1.0 / k), 0.0)
+        bounds = [(0.0, 1.5)] * k + [(-0.5, 0.5)]
+        res = minimize(loss_fn, init_params, method="SLSQP", bounds=bounds, options={"maxiter": 200})
+        self.weights_ = res.x[:k].copy()
+        self.bias_ = float(res.x[k])
+        return self
+
+    def predict(self, expert_preds_list: list[np.ndarray]) -> np.ndarray:
+        Z = np.column_stack([np.clip(p, 1.0, 5.0) for p in expert_preds_list])
+        return np.clip(Z @ self.weights_ + self.bias_, 1.0, 5.0)
