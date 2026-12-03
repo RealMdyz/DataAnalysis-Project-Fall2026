@@ -48,4 +48,8 @@
 - **Tool**: Gemini
 - **Scope**: Assisting with modularizing the centralized evaluation suite (`src/evaluate.py`) covering 9 regression and negative-review classification metrics, plus reproducing Phase 1 baselines (B0–B5) on validation (2021) with seen vs. cold-start breakdown.
 - **Validation**: Executed locally in `notebooks/12_phase3_baselines_and_eval.ipynb`; verified exact reproduction of reference `B5 macro-MAE = 0.724` without loading test data.
+## Phase 3 (Task 3.2): Leakage-Safe Feature Pipeline & Unimodal Baselines
+- **Tool**: Gemini
+- **Scope**: Implementing `MultimodalFeaturePipeline` (`src/features.py`) with strict train-only `fit` for smoothed priors, imputation, scaling, one-hot encoding, TF-IDF, TruncatedSVD, and Phase 2 aspect intensities; evaluating Structured-only vs. Text-only baselines on Validation (2021) in `notebooks/13_phase3_unimodal_baselines.ipynb`.
+- **Validation**: Verified zero-leakage transformations and compared unimodal regression/classification metrics against `B5` (`macro-MAE = 0.7240`), including seen vs. cold-start breakdowns.
 </div>
