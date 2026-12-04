@@ -77,3 +77,7 @@ otebooks/16_phase3_uncertainty_and_error_analysis.ipynb.
 - **Scope**: Implementing the standalone reproducible audit script src/evaluate_locked_test.py and 
 otebooks/17_phase3_locked_test_evaluation.ipynb to evaluate frozen candidate models once on the locked Test set (156,837 reviews), including 9 metrics, Cold-Start breakdown (58.68% unseen products), temporal shift (2022 vs. Q1 2023), price ablation, and 500-iteration paired bootstrap confidence intervals.
 - **Validation**: Verified statistically significant gains on Test over B5 ( .7305): Tuned Multimodal reached macro-MAE = 0.7025 (delta = -0.0279, 95% CI [-0.0303, -0.0253]; F1_neg = 0.7666) and Tuned Text+Aspects reached  .6915 (F1_neg = 0.7804), with Multimodal excelling on Seen products ( .6955, F1_neg = 0.7918) and Tuned Text+Aspects generalizing strongest on Cold-Start products ( .6892).
+## Phase 3 (Task 3.7): Reproducible Benchmark Report, Documentation & Tagging
+- **Tool**: Gemini
+- **Scope**: Creating `src/build_phase3_report.py` to automatically compile all validation/test CSV tables and 5 figures into `reports/phase3/phase3.md` and `reports/phase3/phase3.pdf`, updating `README.md` (fixing code fence and adding Phase 3 highlights, notebooks 12–17, and phase status), and tagging `phase-3`.
+- **Validation**: Verified generated PDF layout, figure embedding, exact traceability of metrics to CSV outputs, and clean Git repository state (`phase-3` tag pushed).

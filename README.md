@@ -16,7 +16,7 @@ rank them as improvement priorities for the product owner.
    (`reports/phase1/category_scan.json`)
 4. Build the subset: `python src/build_subset.py`
    (writes `data/processed/meta_rc.parquet` and `reviews_rc.parquet`)
-5. Run the notebooks in `notebooks/` in numeric order (01 to 08)
+5. Run the notebooks in `notebooks/` in numeric order (01 to 17)
 
 All settings (category, subset rule, window, split dates, metrics, seed = 42)
 live in `configs/config.yaml`. Raw and processed data are not committed.
@@ -30,7 +30,6 @@ live in `configs/config.yaml`. Raw and processed data are not committed.
 - Split: temporal; train 2015-2020, validation 2021, test 2022 to Mar 2023 (locked)
 - Primary metric: macro-MAE; text baseline (TF-IDF + Ridge) = 0.724 on validation
 
-
 ## 🔍 Phase 2 Highlights: Aspect Discovery & Feature Engineering
 - **Aspect Discovery (k=5):** Unsupervised K-Means clustering on UMAP-reduced sentence embeddings (derived from 139,520 extracted sentences in the training period 2015–2020). Identified 5 core product aspects: RC Car Performance, Buying Value & Price, Drone Flight & Camera, Battery & Charging, and Gift & Kids Engagement.
 - **Pattern Stability:** Verified cluster robustness using Adjusted Rand Index (ARI), achieving high stability across random seeds ($\text{ARI} = 0.9682$) and 80% subsamples ($\text{ARI} = 0.9710$).
@@ -41,7 +40,22 @@ live in `configs/config.yaml`. Raw and processed data are not committed.
 To automatically build or update the Phase 2 report PDF from the Markdown source and embedded figures, run the provided build script:
 ```bash
 python src/build_phase2_report.py
+```
 
+## 📊 Phase 3 Highlights: Predictive Modeling & Locked Test Benchmark
+- **Leakage-Safe Architecture:** Built modular feature extraction (`src/features.py`), multi-family model builders (`src/models.py`: Regularized Linear, HistGradientBoosting, MLP, and `MacroMaeLateFusionStacker`), and a 9-metric evaluation suite (`src/evaluate.py`).
+- **Validation Tuning & Price Ablation:** Applying inverse-frequency star-rating weights (`gamma=0.65`, `alpha=0.5`) improved validation `macro-MAE` from `0.7240` (`B5`) to `0.6836` (Tuned Multimodal; `95% CI: [-0.0429, -0.0374]`) and `0.6825` (Tuned Text+Aspects). Removing price features shifted `macro-MAE` by only `+0.0013` (`0.6849`), confirming zero reliance on price-missingness leakage.
+- **Locked Test Set Audit (`2022–Mar 2023`, 156,837 reviews):** Single-shot evaluation via `src/evaluate_locked_test.py` confirmed statistically significant gains over `B5` (`0.7305`): Tuned Multimodal achieved `macro-MAE = 0.7025` (`F1_neg = 0.7666`; `0.6955` on Seen products) and Tuned Text+Aspects achieved `0.6915` (`F1_neg = 0.7804`; `0.6892` on Cold-Start products).
+- **Phase Report:** The comprehensive Phase 3 benchmark report (including all validation/test tables, bootstrap CIs, error taxonomy, and 5 analytical figures) is available as both Markdown (`reports/phase3/phase3.md`) and a formatted PDF (`reports/phase3/phase3.pdf`).
+
+## 🛠️ Reproducing the Phase 3 Report
+To run the locked Test audit and automatically compile the Phase 3 report PDF from saved CSVs and figures:
+```bash
+python src/evaluate_locked_test.py
+python src/build_phase3_report.py
+```
+
+## Notebooks
 | Notebook | Content |
 |---|---|
 | `01_structure_audit` | Files, columns, identifiers, joins, time range |
@@ -55,6 +69,12 @@ python src/build_phase2_report.py
 | `09_phase2_preprocessing` | Sentence extraction, dual text representation (TF-IDF & Sentence Transformers), and UMAP |
 | `10_phase2_clustering` | K-Means aspect discovery ($k=5$), elbow/silhouette selection, and interpretation |
 | `11_phase2_stability_and_features` | Cluster stability evaluation (ARI) and review-level multimodal feature engineering (30 features) |
+| `12_phase3_baselines_and_eval` | Centralized 9-metric evaluator (`src/evaluate.py`) and B0–B5 validation benchmark (`macro-MAE = 0.7240`) |
+| `13_phase3_unimodal_baselines` | Leakage-safe multimodal pipeline (`src/features.py`) and Structured-only vs. Text-only comparison |
+| `14_phase3_model_families_and_fusion` | Three model families (Linear Ridge/ElasticNet, Tree HGB, Neural MLP) and Early vs. Late Fusion |
+| `15_phase3_tuning_and_ablations` | Validation tuning (`alpha=0.5`, `gamma=0.65`), price-leakage ablation, and subgroup stability |
+| `16_phase3_uncertainty_and_error_analysis` | 1,000-iteration paired bootstrap 95% CIs and 4-category failure taxonomy (`|error| >= 2.0`) |
+| `17_phase3_locked_test_evaluation` | Single-shot locked Test audit (`2022–Mar 2023`), Cold-Start breakdown, and temporal shift analysis |
 
 ## Repository layout
 | Path | Content |
@@ -74,6 +94,6 @@ python src/build_phase2_report.py
 |---|---|---|---|
 | 1 — Problem, data audit, EDA | 12 Aban 1405 | `phase-1` | done |
 | 2 — Preprocessing, features, pattern discovery | 27 Aban 1405 | `phase-2` | done |
-| 3 — Predictive modeling & experiment design | 27 Azar 1405 | `phase-3` | — |
+| 3 — Predictive modeling & experiment design | 27 Azar 1405 | `phase-3` | done |
 | 4 — Interpretation, subgroups, decisions | 15 Dey 1405 | `phase-4` | — |
 | 5 — Robustness & final report | 5 Bahman 1405 | `phase-5-final` | — |
