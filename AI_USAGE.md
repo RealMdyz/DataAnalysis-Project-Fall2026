@@ -71,3 +71,9 @@ otebooks/15_phase3_tuning_and_ablations.ipynb; locking hyperparameters in config
 - **Scope**: Implementing 1,000-iteration paired bootstrap confidence intervals (95% CI) across B5, tuned unimodal text, and tuned multimodal models, plus a 4-category failure taxonomy on large errors (|error| >= 2.0 stars) in 
 otebooks/16_phase3_uncertainty_and_error_analysis.ipynb.
 - **Validation**: Confirmed statistically significant improvement over B5 (delta macro-MAE = -0.0403, 95% CI [-0.0429, -0.0374]; delta F1_neg = +0.0409, 95% CI [+0.0376, +0.0440]) and categorized the 3.20% large-error cases into mid-star calibration (57.7%), mixed-sentiment contrast (26.4%), ultra-short reviews (9.9%), and user rating-text mismatch noise (6.0%).
+
+## Phase 3 (Task 3.6): Single-Shot Locked Test Set Audit (2022 - Mar 2023)
+- **Tool**: Gemini
+- **Scope**: Implementing the standalone reproducible audit script src/evaluate_locked_test.py and 
+otebooks/17_phase3_locked_test_evaluation.ipynb to evaluate frozen candidate models once on the locked Test set (156,837 reviews), including 9 metrics, Cold-Start breakdown (58.68% unseen products), temporal shift (2022 vs. Q1 2023), price ablation, and 500-iteration paired bootstrap confidence intervals.
+- **Validation**: Verified statistically significant gains on Test over B5 ( .7305): Tuned Multimodal reached macro-MAE = 0.7025 (delta = -0.0279, 95% CI [-0.0303, -0.0253]; F1_neg = 0.7666) and Tuned Text+Aspects reached  .6915 (F1_neg = 0.7804), with Multimodal excelling on Seen products ( .6955, F1_neg = 0.7918) and Tuned Text+Aspects generalizing strongest on Cold-Start products ( .6892).

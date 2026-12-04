@@ -290,7 +290,12 @@ def load_or_build_train_val_bundle(root_dir, cfg, include_price: bool = True, sv
     val_df = df_all[df_all["split"] == "validation"].reset_index(drop=True)
 
     if pipe_cache.exists():
-        pipe = joblib.load(pipe_cache)
+        import gc
+        gc.disable()
+        try:
+            pipe = joblib.load(pipe_cache)
+        finally:
+            gc.enable()
     else:
         pipe = MultimodalFeaturePipeline(
             include_price=include_price,
