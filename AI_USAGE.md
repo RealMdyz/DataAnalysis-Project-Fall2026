@@ -102,3 +102,8 @@ otebooks/19_phase4_seller_prioritization_engine.ipynb to align Phase 4 notebook 
 - **Tool**: Gemini
 - **Scope**: Replaced QS with Q in uild_window_priority_table (src/recommendations.py) for pandas period compatibility.
 - **Validation**: Re-ran notebook 19 to generate seller priority CSV outputs.
+
+## Phase 4 (Tasks 4.3 & 4.4): Subgroup Fairness, Sensitivity & Output CSVs
+- **Tool**: Gemini
+- **Scope**: Executed notebooks 18–21 to generate eports/phase4/phase4_error_cases_summary.csv, phase4_seller_priorities_sample.csv, phase4_aspect_impact_summary.csv, phase4_subgroup_fairness.csv, and phase4_sensitivity_min_reviews.csv.
+- **Validation**: Confirmed Top-1 priority stability across min_reviews thresholds (10, 20, 50) and consolidated Seen/Cold-Start/temporal audit tables.

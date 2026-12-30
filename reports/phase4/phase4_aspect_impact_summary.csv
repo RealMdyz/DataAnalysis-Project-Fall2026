@@ -1,0 +1,6 @@
+aspect,unit_count,avg_priority_score,avg_neg_rate,share_of_units
+aspect_gift_kids_engagement,1946,0.0443,0.2023,0.4871
+aspect_drone_flight_camera,1180,0.0286,0.1798,0.2954
+aspect_battery_charging,327,0.0311,0.1603,0.0819
+aspect_value_price_shipping,272,0.02,0.1575,0.0681
+aspect_rc_car_performance,270,0.0279,0.1656,0.0676

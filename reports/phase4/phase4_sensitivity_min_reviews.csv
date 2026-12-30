@@ -1,0 +1,16 @@
+min_reviews,aspect,unit_count,avg_priority_score,avg_neg_rate,share_of_units
+10,aspect_gift_kids_engagement,3503,0.0405,0.209,0.39
+10,aspect_drone_flight_camera,2300,0.0249,0.1956,0.2561
+10,aspect_battery_charging,1277,0.0301,0.1844,0.1422
+10,aspect_value_price_shipping,1112,0.0188,0.1685,0.1238
+10,aspect_rc_car_performance,790,0.0243,0.1852,0.088
+20,aspect_gift_kids_engagement,1946,0.0443,0.2023,0.4871
+20,aspect_drone_flight_camera,1180,0.0286,0.1798,0.2954
+20,aspect_battery_charging,327,0.0311,0.1603,0.0819
+20,aspect_value_price_shipping,272,0.02,0.1575,0.0681
+20,aspect_rc_car_performance,270,0.0279,0.1656,0.0676
+50,aspect_gift_kids_engagement,691,0.048,0.1815,0.5283
+50,aspect_drone_flight_camera,454,0.0312,0.1442,0.3471
+50,aspect_rc_car_performance,84,0.0334,0.1414,0.0642
+50,aspect_battery_charging,47,0.0346,0.1741,0.0359
+50,aspect_value_price_shipping,32,0.0171,0.1623,0.0245
