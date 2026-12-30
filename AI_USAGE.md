@@ -85,3 +85,8 @@ otebooks/17_phase3_locked_test_evaluation.ipynb to evaluate frozen candidate mod
 - **Tool**: Gemini
 - **Scope**: Created src/interpret.py to extract TF-IDF directional weights, Phase 2 aspect attributions, and per-review token contributions for seller-facing explanations.
 - **Validation**: Verified module syntax and slice alignment with frozen text representations.
+
+## Phase 4 (Task 4.2): Seller Improvement Prioritization Engine
+- **Tool**: Gemini
+- **Scope**: Implemented src/recommendations.py with uild_window_priority_table and summarize_top_aspects to aggregate (parent_asin, window) units, damp low-volume noise, and rank improvement priorities.
+- **Validation**: Verified module syntax, ranking logic, and alignment with Phase 2 aspect columns.
