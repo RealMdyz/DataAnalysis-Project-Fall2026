@@ -81,3 +81,7 @@ otebooks/17_phase3_locked_test_evaluation.ipynb to evaluate frozen candidate mod
 - **Tool**: Gemini
 - **Scope**: Creating `src/build_phase3_report.py` to automatically compile all validation/test CSV tables and 5 figures into `reports/phase3/phase3.md` and `reports/phase3/phase3.pdf`, updating `README.md` (fixing code fence and adding Phase 3 highlights, notebooks 12–17, and phase status), and tagging `phase-3`.
 - **Validation**: Verified generated PDF layout, figure embedding, exact traceability of metrics to CSV outputs, and clean Git repository state (`phase-3` tag pushed).
+## Phase 4 (Task 4.1): Global & Local Attribution Module
+- **Tool**: Gemini
+- **Scope**: Created src/interpret.py to extract TF-IDF directional weights, Phase 2 aspect attributions, and per-review token contributions for seller-facing explanations.
+- **Validation**: Verified module syntax and slice alignment with frozen text representations.
