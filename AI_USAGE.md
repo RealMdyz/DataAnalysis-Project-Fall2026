@@ -107,3 +107,8 @@ otebooks/19_phase4_seller_prioritization_engine.ipynb to align Phase 4 notebook 
 - **Tool**: Gemini
 - **Scope**: Executed notebooks 18–21 to generate eports/phase4/phase4_error_cases_summary.csv, phase4_seller_priorities_sample.csv, phase4_aspect_impact_summary.csv, phase4_subgroup_fairness.csv, and phase4_sensitivity_min_reviews.csv.
 - **Validation**: Confirmed Top-1 priority stability across min_reviews thresholds (10, 20, 50) and consolidated Seen/Cold-Start/temporal audit tables.
+
+## Phase 4 (Task 4.5): Reproducible Report, README Update & Tagging
+- **Tool**: Gemini
+- **Scope**: Built src/build_phase4_report.py to generate eports/phase4/phase4.md and eports/phase4/phase4.pdf, updated README.md phase status to done, and tagged phase-4.
+- **Validation**: Verified generated PDF output and clean Git tag push.
