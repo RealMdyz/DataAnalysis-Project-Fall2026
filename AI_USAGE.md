@@ -112,3 +112,8 @@ otebooks/19_phase4_seller_prioritization_engine.ipynb to align Phase 4 notebook 
 - **Tool**: Gemini
 - **Scope**: Built src/build_phase4_report.py to generate eports/phase4/phase4.md and eports/phase4/phase4.pdf, updated README.md phase status to done, and tagged phase-4.
 - **Validation**: Verified generated PDF output and clean Git tag push.
+
+## Phase 4 (Task 4.5 Refinement): Narrative Report & Submission Archive
+- **Tool**: Gemini
+- **Scope**: Updated src/build_phase4_report.py to include analytical narrative, error-taxonomy interpretation, Cold-Start vs. Seen trade-offs, causality caveats, and LTR table formatting in eports/phase4/phase4.pdf; packaged Phase4_Submission.zip.
+- **Validation**: Regenerated eports/phase4/phase4.md and eports/phase4/phase4.pdf and verified archive contents.
