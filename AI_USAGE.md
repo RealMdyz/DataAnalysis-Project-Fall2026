@@ -90,3 +90,10 @@ otebooks/17_phase3_locked_test_evaluation.ipynb to evaluate frozen candidate mod
 - **Tool**: Gemini
 - **Scope**: Implemented src/recommendations.py with uild_window_priority_table and summarize_top_aspects to aggregate (parent_asin, window) units, damp low-volume noise, and rank improvement priorities.
 - **Validation**: Verified module syntax, ranking logic, and alignment with Phase 2 aspect columns.
+
+## Phase 4 (Tasks 4.1 & 4.2 Notebooks): Explanations & Prioritization Notebooks
+- **Tool**: Gemini
+- **Scope**: Added 
+otebooks/18_phase4_global_and_local_explanations.ipynb and 
+otebooks/19_phase4_seller_prioritization_engine.ipynb to align Phase 4 notebook numbering (18–21) with src/interpret.py and src/recommendations.py.
+- **Validation**: Verified notebook JSON structure and CSV output paths under eports/phase4/.
