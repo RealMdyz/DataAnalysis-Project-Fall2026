@@ -12,7 +12,7 @@ def build_window_priority_table(
     rating_col: str = "rating",
     pred_col: str = "pred_rating",
     min_reviews: int = 20,
-    window_freq: str = "QS",
+    window_freq: str = "Q",
 ) -> pd.DataFrame:
     """Aggregate reviews into (parent_asin, window) units and rank aspects."""
     work = df.copy()

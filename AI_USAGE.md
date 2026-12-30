@@ -97,3 +97,8 @@ otebooks/17_phase3_locked_test_evaluation.ipynb to evaluate frozen candidate mod
 otebooks/18_phase4_global_and_local_explanations.ipynb and 
 otebooks/19_phase4_seller_prioritization_engine.ipynb to align Phase 4 notebook numbering (18–21) with src/interpret.py and src/recommendations.py.
 - **Validation**: Verified notebook JSON structure and CSV output paths under eports/phase4/.
+
+## Phase 4 (Task 4.2 Fix): Period Frequency Alignment
+- **Tool**: Gemini
+- **Scope**: Replaced QS with Q in uild_window_priority_table (src/recommendations.py) for pandas period compatibility.
+- **Validation**: Re-ran notebook 19 to generate seller priority CSV outputs.
